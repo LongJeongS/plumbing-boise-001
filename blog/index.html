@@ -4597,11 +4597,11 @@ body.look-plain .photo-strip.strip-n1 { --n: 1; }
 body.look-plain .photo-strip.strip-n2 { --n: 2; }
 body.look-plain .photo-strip.strip-n3 { --n: 3; }
 body.look-plain .photo-strip.strip-n4 { --n: 4; }
-body.look-plain .photo-strip > img { display: block; width: 100%; height: 230px; object-fit: cover; background: #d8d8d2; border-radius: 0; margin: 0; }
+body.look-plain .photo-strip > img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; min-height: 230px; max-height: 420px; object-fit: cover; background: #d8d8d2; border-radius: 0; margin: 0; }
 body.look-plain .photo-strip.strip-gap-flush { gap: 0; }
 body.look-plain .photo-strip.strip-gap-spaced { gap: 8px; padding: 0 8px; }
 body.look-plain .photo-strip.strip-gap-boxed { gap: 10px; max-width: 1200px; margin-left: auto; margin-right: auto; padding: 0 20px; }
-body.look-plain .photo-strip.strip-gap-boxed > img { height: 200px; }
+body.look-plain .photo-strip.strip-gap-boxed > img { height: 200px; min-height: 0; }
 body.look-plain #services:has(.photo-strip), body.look-plain #why-us:has(.photo-strip), body.look-plain #gallery:has(.photo-strip) { padding-bottom: 0; }
 body.look-plain #process .container:has(.proc-photo) { display: grid; grid-template-columns: 1fr 1fr; column-gap: 56px; align-items: start; }
 body.look-plain #process .container:has(.proc-photo) .process-header { grid-column: 1 / -1; }
@@ -4611,8 +4611,8 @@ body.look-plain .process-step-photo { display: block; width: 100%; height: 160px
 body.look-plain #cta-band[style*="--cta-photo"] { background-image: linear-gradient(color-mix(in srgb, var(--color-primary) 86%, transparent), color-mix(in srgb, var(--color-primary) 86%, transparent)), var(--cta-photo); background-size: cover; background-position: center; padding-top: 72px; padding-bottom: 72px; }
 @media (max-width: 768px) {
   body.look-plain .photo-strip { grid-template-columns: 1fr 1fr; margin-top: 44px; }
-  body.look-plain .photo-strip > img, body.look-plain .photo-strip.strip-gap-boxed > img { height: 150px; }
-  body.look-plain .photo-strip > img:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  body.look-plain .photo-strip > img, body.look-plain .photo-strip.strip-gap-boxed > img { height: auto; min-height: 150px; max-height: 260px; }
+  body.look-plain .photo-strip > img:last-child:nth-child(odd) { grid-column: 1 / -1; aspect-ratio: 8 / 3; }
   body.look-plain .photo-strip.strip-n5 > img:nth-child(5) { display: none; }
   body.look-plain #process .container:has(.proc-photo) { display: flex; flex-direction: column; }
   body.look-plain #process .container:has(.proc-photo) .process-header { order: 0; }
@@ -5094,7 +5094,7 @@ body.look-plain.has-emergency-strip #site-nav .nav-mobile-menu.open { max-height
 <article class="blog-card">
   <a href="/blog/how-to-find-your-main-water-shut-off-valve/" class="blog-card-link-overlay" aria-label="How to Find Your Main Water Shut-Off Valve in a Boise Home"></a>
   <div class="blog-card-img">
-    <img src="/images/blog/how-to-find-your-main-water-shut-off-valve.webp" alt="A brass shut-off valve with a red handle on a copper pipe rising from a basement floor" loading="lazy">
+    <img src="/images/blog/how-to-find-your-main-water-shut-off-valve.webp" alt="Brass ball valve with a red lever on a copper pipe in a white closet" loading="lazy">
     <span class="blog-card-badge">How-To</span>
   </div>
   <div class="blog-card-body">
@@ -5107,7 +5107,7 @@ body.look-plain.has-emergency-strip #site-nav .nav-mobile-menu.open { max-height
 <article class="blog-card">
   <a href="/blog/how-to-prevent-frozen-pipes-idaho/" class="blog-card-link-overlay" aria-label="How to Prevent Frozen Pipes in Idaho: A Treasure Valley Guide"></a>
   <div class="blog-card-img">
-    <img src="/images/blog/how-to-prevent-frozen-pipes-idaho.webp" alt="Copper pipes partly wrapped in foam insulation under the floor joists of a crawlspace, with a frosted vent window" loading="lazy">
+    <img src="/images/blog/how-to-prevent-frozen-pipes-idaho.webp" alt="Kitchen sink cabinet standing open below a window that looks onto a snowy yard" loading="lazy">
     <span class="blog-card-badge">Local Guide</span>
   </div>
   <div class="blog-card-body">
@@ -5120,7 +5120,7 @@ body.look-plain.has-emergency-strip #site-nav .nav-mobile-menu.open { max-height
 <article class="blog-card">
   <a href="/blog/signs-you-need-to-replace-your-water-heater/" class="blog-card-link-overlay" aria-label="Signs You Need to Replace Your Water Heater in Boise"></a>
   <div class="blog-card-img">
-    <img src="/images/blog/signs-you-need-to-replace-your-water-heater.webp" alt="The base of an old water heater with white mineral crust around the drain valve and a rust stain on the concrete" loading="lazy">
+    <img src="/images/blog/signs-you-need-to-replace-your-water-heater.webp" alt="A drop hanging from the drain valve of a white water heater in a pan" loading="lazy">
     <span class="blog-card-badge">Tips & Advice</span>
   </div>
   <div class="blog-card-body">
@@ -5133,7 +5133,7 @@ body.look-plain.has-emergency-strip #site-nav .nav-mobile-menu.open { max-height
 <article class="blog-card">
   <a href="/blog/why-is-the-water-so-hard-in-the-treasure-valley/" class="blog-card-link-overlay" aria-label="Why Is the Water So Hard in the Treasure Valley?"></a>
   <div class="blog-card-img">
-    <img src="/images/blog/why-is-the-water-so-hard-in-the-treasure-valley.webp" alt="A kitchen faucet with white scale at its base beside two cloudy drinking glasses" loading="lazy">
+    <img src="/images/blog/why-is-the-water-so-hard-in-the-treasure-valley.webp" alt="White mineral scale at the base of a chrome kitchen faucet on a steel sink" loading="lazy">
     <span class="blog-card-badge">Local Guide</span>
   </div>
   <div class="blog-card-body">
@@ -5146,7 +5146,7 @@ body.look-plain.has-emergency-strip #site-nav .nav-mobile-menu.open { max-height
 <article class="blog-card">
   <a href="/blog/when-to-call-a-plumber-vs-diy/" class="blog-card-link-overlay" aria-label="When to Call a Plumber vs DIY in Boise"></a>
   <div class="blog-card-img">
-    <img src="/images/blog/when-to-call-a-plumber-vs-diy.webp" alt="An open cabinet under a sink with a bucket below the drain trap, and a plunger and a wrench on the floor" loading="lazy">
+    <img src="/images/blog/when-to-call-a-plumber-vs-diy.webp" alt="Bathroom with a white pedestal sink, blue-grey walls and a towel on a rail" loading="lazy">
     <span class="blog-card-badge">How-To</span>
   </div>
   <div class="blog-card-body">
